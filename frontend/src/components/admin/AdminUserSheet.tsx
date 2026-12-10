@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import {
-  Box, Typography, Button, Chip, Alert, Dialog, DialogTitle, DialogContent, DialogActions, Divider,
+  Box, Typography, Button, Chip, Alert, Drawer, IconButton,
 } from '@mui/material';
-import { ReceiptLong } from '@mui/icons-material';
+import { Close, ReceiptLong } from '@mui/icons-material';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
@@ -10,23 +10,33 @@ import {
   cancelVerificationCode, clearUserRateLimits, getUserSupport, resetVerificationAttempts, sendOnboardingReminder,
 } from '@/api/endpoints';
 import { extractApiError, formatRelativeDate } from '@/lib/utils';
+import UserAvatar from '@/components/common/UserAvatar';
+import type { User } from '@/types';
+import AdminUserManage from './AdminUserManage';
+import * as st from './AdminUsers.styles';
 
 const MAX_CODE_ATTEMPTS = 5;
 
 function Row({ label, children }: { label: string; children: React.ReactNode }) {
   return (
-    <Box sx={{ display: 'flex', gap: 2, py: 0.5 }}>
-      <Typography variant="body2" color="text.secondary" sx={{ width: 150, flexShrink: 0 }}>{label}</Typography>
+    <Box sx={st.infoRow}>
+      <Typography variant="body2" color="text.secondary" sx={st.infoLabel}>{label}</Typography>
       <Box sx={{ flex: 1, minWidth: 0 }}>{children}</Box>
     </Box>
   );
 }
 
 /**
- * Fiche « support » d'un compte : où en est son inscription et ce qui le bloque, avec les
- * déblocages à portée de main (annuler le code, remettre les essais, lever les limites).
+ * Fiche d'un compte, en panneau latéral. Avec {@code user} (ouverte depuis la liste Utilisateurs),
+ * elle porte TOUTE la gestion du compte — rôle, privilèges, zone dangereuse — pour que la liste ne
+ * serve qu'à lire. Toujours : le bloc « support » (où en est l'inscription, ce qui la bloque, et les
+ * déblocages : annuler le code, remettre les essais, lever les limites).
  */
-export default function AdminUserSheet({ userId, onClose }: { userId: number | null; onClose: () => void }) {
+export default function AdminUserSheet({ userId, user, onClose }: {
+  userId: number | null;
+  user?: User;
+  onClose: () => void;
+}) {
   const { t, i18n } = useTranslation();
   const navigate = useNavigate();
   const qc = useQueryClient();
@@ -77,13 +87,33 @@ export default function AdminUserSheet({ userId, onClose }: { userId: number | n
         : t('admin.sheet.stepEmail');
 
   return (
-    <Dialog open={userId !== null} onClose={close} fullWidth maxWidth="sm">
-      <DialogTitle sx={{ fontWeight: 700 }}>{s ? s.username : t('admin.sheet.title')}</DialogTitle>
-      <DialogContent dividers>
-        {isLoading && <Typography color="text.secondary">{t('common.loading')}</Typography>}
+    <Drawer anchor="right" open={userId !== null} onClose={close} slotProps={{ paper: { sx: st.drawerPaper } }}>
+      <Box sx={st.sheetHeader}>
+        <UserAvatar username={user?.username ?? s?.username ?? '?'} url={user?.avatarUrl ?? null} size={48} />
+        <Box sx={{ flex: 1, minWidth: 0 }}>
+          <Typography variant="h6" sx={{ fontWeight: 700, lineHeight: 1.2, ...st.ellipsis as object }}>
+            {user?.displayName ?? s?.username ?? t('admin.sheet.title')}
+          </Typography>
+          {user && (
+            <Typography variant="body2" color="text.secondary" sx={st.ellipsis}>
+              @{user.username}
+              {user.sectionName ? ` · ${user.sectionName}` : ''}
+              {` · ${t('admin.users.xp', { xp: user.xp })}`}
+            </Typography>
+          )}
+        </Box>
+        <IconButton onClick={close} aria-label={t('common.close')}><Close /></IconButton>
+      </Box>
+
+      <Box sx={st.sheetBody}>
         {feedback && (
-          <Alert severity={feedback.severity} onClose={() => setFeedback(null)} sx={{ mb: 1.5 }}>{feedback.text}</Alert>
+          <Alert severity={feedback.severity} onClose={() => setFeedback(null)}>{feedback.text}</Alert>
         )}
+        {user && <AdminUserManage key={user.id} user={user} onRemoved={close} />}
+
+        <Box component="section">
+          <Typography sx={st.sectionTitle}>{t('admin.users.sectionSupport')}</Typography>
+        {isLoading && <Typography color="text.secondary">{t('common.loading')}</Typography>}
         {s && (
           <>
             <Row label={t('admin.sheet.joined')}>
@@ -110,8 +140,6 @@ export default function AdminUserSheet({ userId, onClose }: { userId: number | n
                 <Typography variant="body2" color="text.secondary">{t('admin.attention.stepNoCode')}</Typography>
               )}
             </Row>
-
-            <Divider sx={{ my: 1.5 }} />
 
             <Row label={t('admin.sheet.code')}>
               {s.pendingCode ? (
@@ -162,8 +190,10 @@ export default function AdminUserSheet({ userId, onClose }: { userId: number | n
             </Row>
           </>
         )}
-      </DialogContent>
-      <DialogActions sx={{ flexWrap: 'wrap', gap: 1 }}>
+        </Box>
+      </Box>
+
+      <Box sx={st.sheetFooter}>
         {s && !s.verified && s.discordLinked && (
           <Button disabled={s.reminded || busy} onClick={() => remindMut.mutate(s.id)}>
             {s.reminded ? t('admin.attention.reminded') : t('admin.attention.remind')}
@@ -175,8 +205,7 @@ export default function AdminUserSheet({ userId, onClose }: { userId: number | n
             {t('admin.attention.journal')}
           </Button>
         )}
-        <Button onClick={close}>{t('common.close')}</Button>
-      </DialogActions>
-    </Dialog>
+      </Box>
+    </Drawer>
   );
 }
