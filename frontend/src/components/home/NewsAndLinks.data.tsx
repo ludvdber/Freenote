@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { ISFCE_MAIL_URL, ISFCE_MAIL_GUIDE_URL } from '@/lib/constants';
 import {
   School,
   Description,
@@ -9,6 +10,7 @@ import {
   BusinessCenter,
   MenuBook,
   Lightbulb,
+  HelpOutline,
 } from '@mui/icons-material';
 
 export interface MainLink {
@@ -24,14 +26,15 @@ export interface SecondaryLink {
   url: string;
 }
 
-// URLs from https://www.isfce.org (verified 2026-04-11)
+// URLs from https://www.isfce.org (verified 2026-04-11 ; mail passé sur Microsoft 365 le 2026-12-10)
 export const MAIN_LINKS: MainLink[] = [
   { key: 'moodle', icon: <School />, color: '#f59e0b', url: 'https://moodle.isfce.be' },
   { key: 'bulletin', icon: <Description />, color: '#3b82f6', url: 'https://www.isfce.org/Utilitaire/Resu/' },
-  { key: 'mail', icon: <Email />, color: '#00d2ff', url: 'https://webmail.isfce.be/' },
+  { key: 'mail', icon: <Email />, color: '#00d2ff', url: ISFCE_MAIL_URL },
 ];
 
 export const SECONDARY_LINKS: SecondaryLink[] = [
+  { key: 'mailGuide', icon: <HelpOutline />, url: ISFCE_MAIL_GUIDE_URL },
   { key: 'horaires', icon: <Schedule />, url: 'https://www.isfce.org/index.php?pg=horaires' },
   { key: 'tfe', icon: <Assignment />, url: 'https://www.isfce.org/Utilitaire/SujetMemoire/' },
   { key: 'stages', icon: <Work />, url: 'https://www.isfce.org/index.php?pg=offres_stages' },

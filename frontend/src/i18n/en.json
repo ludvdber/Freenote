@@ -27,8 +27,7 @@
     "ctaSecondary": "Share a doc",
     "ctaLogin": "Sign in",
     "scrollDown": "Scroll down",
-    "restricted": "Reserved for ISFCE students",
-    "free": "Free · no subscription · no card details · open source"
+    "restricted": "Reserved for ISFCE students"
   },
   "stats": {
     "docs": "Documents",
@@ -175,6 +174,7 @@
     "moodle": "Moodle",
     "bulletin": "Report card",
     "mail": "Mail @isfce",
+    "mailGuide": "Microsoft 365 mail guide",
     "horaires": "Schedules",
     "tfe": "Thesis",
     "stages": "Internships",
@@ -1013,6 +1013,8 @@
     "sendCode": "Send code",
     "codeSent": "A 6-digit code has been sent. Check your inbox (and spam).",
     "codeNotice": "The email can take 1 to 3 minutes to arrive. Don't close this page and keep this code handy.",
+    "openMailbox": "Open my @isfce mailbox",
+    "mailGuide": "First time signing in to Microsoft 365?",
     "codeLabel": "6-digit code",
     "confirm": "Verify",
     "resendCode": "Resend a code",

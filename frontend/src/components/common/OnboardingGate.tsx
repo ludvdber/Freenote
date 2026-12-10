@@ -9,6 +9,7 @@ import {
   Stepper,
   Step,
   StepLabel,
+  Link,
 } from '@mui/material';
 import { useLocation } from 'react-router-dom';
 import { useMutation, useQuery } from '@tanstack/react-query';
@@ -23,6 +24,7 @@ import {
 } from '@/api/endpoints';
 import { useAuthStore } from '@/stores/useAuthStore';
 import { extractApiError } from '@/lib/utils';
+import { ISFCE_MAIL_URL, ISFCE_MAIL_GUIDE_URL } from '@/lib/constants';
 import PageWrapper from '@/components/layout/PageWrapper';
 import GlassCard from '@/components/ui/GlassCard';
 
@@ -214,9 +216,21 @@ function VerifyStep({ onVerified }: { onVerified: (u: import('@/types').User) =>
         </>
       ) : (
         <>
-          <Alert severity="success">{t('onboarding.codeSent')}</Alert>
+          <Alert
+            severity="success"
+            action={
+              <Button color="inherit" size="small" href={ISFCE_MAIL_URL} target="_blank" rel="noopener noreferrer">
+                {t('onboarding.openMailbox')}
+              </Button>
+            }
+          >
+            {t('onboarding.codeSent')}
+          </Alert>
           <Typography variant="caption" color="text.secondary">
-            {t('onboarding.codeNotice')}
+            {t('onboarding.codeNotice')}{' '}
+            <Link href={ISFCE_MAIL_GUIDE_URL} target="_blank" rel="noopener noreferrer">
+              {t('onboarding.mailGuide')}
+            </Link>
           </Typography>
           <TextField
             label={t('onboarding.codeLabel')}

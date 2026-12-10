@@ -24,6 +24,10 @@ export const KOFI_URL =
 export const GITHUB_URL =
   import.meta.env.VITE_GITHUB_URL ?? 'https://github.com/ludvdber/Freenote';
 
+/** Boîte mail de l'école (Microsoft 365 depuis la rentrée 2026) + le guide de première connexion. */
+export const ISFCE_MAIL_URL = 'https://portal.office.com/';
+export const ISFCE_MAIL_GUIDE_URL = 'https://www.isfce.org/public/pdf/documents/mail_365_isfce.pdf';
+
 // Public site origin (no trailing slash) — used to build canonical / og / JSON-LD URLs for SEO.
 export const SITE_URL =
   (import.meta.env.VITE_SITE_URL ?? 'https://freenote.be').replace(/\/$/, '');

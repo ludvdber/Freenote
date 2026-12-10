@@ -26,9 +26,7 @@ springBoot {
     }
 }
 
-repositories {
-    mavenCentral()
-}
+// Dépôts déclarés dans settings.gradle.kts (miroir Google de Maven Central, puis Maven Central).
 
 val mapstructVersion = "1.6.3"
 val jjwtVersion = "0.13.0"
