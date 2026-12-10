@@ -10,7 +10,7 @@ import {
   BusinessCenter,
   MenuBook,
   Lightbulb,
-  HelpOutline,
+  HelpOutlined,
 } from '@mui/icons-material';
 
 export interface MainLink {
@@ -34,7 +34,7 @@ export const MAIN_LINKS: MainLink[] = [
 ];
 
 export const SECONDARY_LINKS: SecondaryLink[] = [
-  { key: 'mailGuide', icon: <HelpOutline />, url: ISFCE_MAIL_GUIDE_URL },
+  { key: 'mailGuide', icon: <HelpOutlined />, url: ISFCE_MAIL_GUIDE_URL },
   { key: 'horaires', icon: <Schedule />, url: 'https://www.isfce.org/index.php?pg=horaires' },
   { key: 'tfe', icon: <Assignment />, url: 'https://www.isfce.org/Utilitaire/SujetMemoire/' },
   { key: 'stages', icon: <Work />, url: 'https://www.isfce.org/index.php?pg=offres_stages' },

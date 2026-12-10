@@ -1,6 +1,6 @@
 // App version (SemVer). Source of truth stays build.gradle.kts `version`; kept here for reference and
 // potential reuse (not displayed in the UI). 1.x.0 = features, 1.0.x = fixes.
-export const APP_VERSION = '1.26.0';
+export const APP_VERSION = '1.27.0';
 
 export const CATEGORIES = ['SYNTHESE', 'EXAMEN', 'NOTES', 'EXERCICES', 'COURS', 'TFE', 'DIVERS'] as const;
 
@@ -46,3 +46,5 @@ export const STALE_15M = 15 * 60 * 1000;
 
 /** Auto-promo affichée dans les emplacements pub (AdSense refusé) — autre projet de l'auteur. */
 export const ACCIO_URL = 'https://acciolauncher.be/';
+/** Lien affilié Instant Gaming (code coolroi). */
+export const INSTANT_GAMING_URL = 'https://www.instant-gaming.com/?igr=coolroi';

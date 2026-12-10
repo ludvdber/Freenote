@@ -227,7 +227,7 @@ export default function GuideDetail() {
                       </Button>
                     </GlassCard>
                   )}
-                  {showAd && <AdSlot width={300} height={250} />}
+                  {showAd && <AdSlot width={300} height={422} />}
                 </Box>
               )}
             </Box>

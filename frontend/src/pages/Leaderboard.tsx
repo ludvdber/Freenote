@@ -309,7 +309,7 @@ export default function Leaderboard() {
               </Box>
             </GlassCard>
           ) : null}
-          <AdSlot width={300} height={250} />
+          <AdSlot width={300} height={422} />
         </Box>
       </Box>
 
