@@ -1,0 +1,78 @@
+{
+  "/": {
+    "title": "Freenote : éclaire ta promo",
+    "description": "Hub des documents des étudiants ISFCE : synthèses, exercices, notes de cours, quiz et outils d'étude. Éclaire ta promo."
+  },
+  "/browse": {
+    "title": "Explorer · Freenote",
+    "description": "Aperçu des notes de cours et documents partagés par les étudiants de l'ISFCE. Connecte-toi avec une adresse @isfce.be vérifiée pour accéder aux documents complets."
+  },
+  "/guides": {
+    "title": "Guides · Freenote",
+    "description": "Guides et tutoriels gratuits : programmation Java, réseaux, outils informatiques. Des explications pas à pas pour les étudiants de l'ISFCE."
+  },
+  "/news": {
+    "title": "Actualités · Freenote",
+    "description": "Les actualités de l'ISFCE : rentrées, inscriptions, événements et annonces de l'école, relayées pour les étudiants."
+  },
+  "/a-propos": {
+    "title": "À propos de Freenote · Freenote",
+    "description": "Freenote est la plateforme gratuite de partage de cours, synthèses, exercices et TFE des étudiants de l'ISFCE. Découvre la mission, le fonctionnement et la vie privée du projet."
+  },
+  "/manques": {
+    "title": "Cours sans documents — Freenote ISFCE",
+    "description": "Les cours de l'ISFCE pour lesquels aucun document n'a encore été partagé sur Freenote."
+  },
+  "/reviser": {
+    "title": "Réviser · Freenote",
+    "description": "Quiz et flashcards gratuits créés par les étudiants de l'ISFCE, rangés par section et par cours. Joue sans compte."
+  },
+  "/outils": {
+    "title": "Outils · Freenote",
+    "description": "Outils gratuits pour étudiants : flashcards avec répétition espacée, QCM à partager, diagramme de Gantt, calculateur de moyenne, calculateur IPv4/IPv6, convertisseur de bases et décodeur JWT. Sans compte, dans le navigateur."
+  },
+  "/outils/flashcards": {
+    "title": "Flashcards en ligne : cartes de révision (compatible Anki) · Freenote",
+    "description": "Crée et révise gratuitement tes cartes de révision en répétition espacée. Import/export compatible Anki, 100 % dans ton navigateur, sans inscription."
+  },
+  "/outils/quiz": {
+    "title": "Quiz et QCM en ligne : crée, partage et joue gratuitement · Freenote",
+    "description": "Crée gratuitement tes QCM de révision, partage-les par lien et défie tes camarades au classement (score + rapidité). 100 % dans ton navigateur, sans inscription pour jouer."
+  },
+  "/outils/calculateur-ip": {
+    "title": "Calculateur IPv4 et sous-réseaux (CIDR) · Freenote",
+    "description": "Calculateur IPv4 gratuit : adresse réseau, broadcast, plage d'hôtes, masque wildcard et conversion CIDR ↔ décimale, avec visualisation binaire. Idéal pour les cours de réseau."
+  },
+  "/outils/calculateur-ipv6": {
+    "title": "Calculateur IPv6 et sous-réseaux (préfixe) · Freenote",
+    "description": "Calculateur IPv6 gratuit : compression/expansion d'adresse, adresse réseau, plage d'adresses, nombre d'adresses et portée (globale, lien-local, ULA). Idéal pour les cours de réseau."
+  },
+  "/outils/diagramme-uml": {
+    "title": "Éditeur de diagrammes UML en ligne (Mermaid) gratuit · Freenote",
+    "description": "Crée des diagrammes UML (classe, séquence, flux, entité-association, états) en ligne à partir de texte, gratuitement et sans inscription. Aperçu en direct et export SVG/PNG."
+  },
+  "/outils/gantt": {
+    "title": "Diagramme de Gantt en ligne gratuit · Freenote",
+    "description": "Crée un diagramme de Gantt en ligne gratuitement : tâches, dates, dépendances et avancement, avec export JSON/CSV/PNG. Sauvegarde et partage pour les étudiants ISFCE vérifiés."
+  },
+  "/outils/calculateur-moyenne": {
+    "title": "Calculateur de moyenne pondérée (sur 20) · Freenote",
+    "description": "Calcule gratuitement ta moyenne pondérée par coefficients et ta note finale de diplôme (TFE = 2/3). Outil en ligne pour étudiants, sur 20 ou sur 100."
+  },
+  "/outils/table-de-verite": {
+    "title": "Table de vérité en ligne & simplification booléenne · Freenote",
+    "description": "Générateur de table de vérité gratuit : saisis une expression logique (ET, OU, NON, XOR) et obtiens la table complète, les minterms et la forme simplifiée (Quine-McCluskey / Karnaugh). Pour les cours de logique."
+  },
+  "/outils/convertisseur-bases": {
+    "title": "Convertisseur binaire, octal, décimal, hexadécimal · Freenote",
+    "description": "Convertisseur de bases gratuit : binaire, octal, décimal et hexadécimal en un coup d'œil, avec table ASCII. Parfait pour l'informatique et l'électronique."
+  },
+  "/outils/base64": {
+    "title": "Encodeur et décodeur Base64 en ligne · Freenote",
+    "description": "Encode et décode du Base64 gratuitement et en ligne. Gestion correcte de l'UTF-8, traitement 100 % local dans le navigateur, sans envoi de données."
+  },
+  "/outils/jwt": {
+    "title": "Décodeur JWT en ligne (100 % local) · Freenote",
+    "description": "Décode un JSON Web Token (JWT) : en-tête, payload, dates d'émission et d'expiration. Outil 100 % local : le token n'est jamais envoyé à un serveur."
+  }
+}

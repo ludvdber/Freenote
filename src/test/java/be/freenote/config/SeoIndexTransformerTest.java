@@ -20,10 +20,13 @@ class SeoIndexTransformerTest {
             <link rel="canonical" href="https://freenote.be/" data-seo-static />
             <link rel="icon" href="/favicon.svg" />
             <meta property="og:url" content="https://freenote.be/" data-seo-static />
-            <meta property="og:title" content="Freenote" />
+            <meta name="description" content="Accueil" data-seo-static />
+            <meta property="og:title" content="Freenote" data-seo-static />
+            <meta property="og:image" content="https://freenote.be/og-image.png" data-seo-static />
+            <title>Freenote : éclaire ta promo</title>
             """;
 
-    private final SeoIndexTransformer transformer = new SeoIndexTransformer("https://freenote.be/");
+    private final SeoIndexTransformer transformer = new SeoIndexTransformer("https://freenote.be/", () -> null);
 
     private static Resource named(String filename, String body) {
         return new ByteArrayResource(body.getBytes(StandardCharsets.UTF_8)) {
@@ -72,6 +75,34 @@ class SeoIndexTransformerTest {
                 named("index.html", SHELL));
 
         assertThat(html).doesNotContain("<script>").contains("href=\"https://freenote.be/\" data-seo-static");
+    }
+
+    @Test
+    void knownPageGetsEscapedTitleDescriptionAndImage() throws Exception {
+        SeoPageResolver resolver = mock(SeoPageResolver.class);
+        when(resolver.resolve("/news/post-1")).thenReturn(new SeoPageResolver.PageMeta(
+                "Rentrée \"2026\" <b>$1</b> · Freenote", "Infos & dates", "https://blogger.googleusercontent.com/a.jpg"));
+        ResourceTransformerChain chain = mock(ResourceTransformerChain.class);
+        Resource shell = named("index.html", SHELL);
+        when(chain.transform(any(), any())).thenReturn(shell);
+
+        String html = new String(new SeoIndexTransformer("https://freenote.be", () -> resolver)
+                .transform(new MockHttpServletRequest("GET", "/news/post-1"), shell, chain)
+                .getContentAsByteArray(), StandardCharsets.UTF_8);
+
+        assertThat(html)
+                .contains("<title>Rentrée &quot;2026&quot; &lt;b&gt;$1&lt;/b&gt; · Freenote</title>")
+                .contains("<meta name=\"description\" content=\"Infos &amp; dates\" data-seo-static />")
+                .contains("<meta property=\"og:title\" content=\"Rentrée &quot;2026&quot; &lt;b&gt;$1&lt;/b&gt; · Freenote\" data-seo-static />")
+                .contains("<meta property=\"og:image\" content=\"https://blogger.googleusercontent.com/a.jpg\" data-seo-static />")
+                .doesNotContain("<b>");
+    }
+
+    @Test
+    void unknownPageKeepsDefaultPreview() throws Exception {
+        assertThat(serve(new MockHttpServletRequest("GET", "/profile"), named("index.html", SHELL)))
+                .contains("<title>Freenote : éclaire ta promo</title>")
+                .contains("content=\"Accueil\" data-seo-static");
     }
 
     @Test

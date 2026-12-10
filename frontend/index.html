@@ -6,24 +6,24 @@
     <link rel="apple-touch-icon" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="canonical" href="https://freenote.be/" data-seo-static />
-    <!-- data-seo-static : le backend (SeoIndexTransformer) réécrit canonical et og:url avec le chemin
-         demandé ; main.tsx retire ces balises au démarrage pour que Helmet soit seul maître (sous React 19
+    <!-- data-seo-static : le backend (SeoIndexTransformer) réécrit canonical, og:url, titre, description
+         et image pour la page demandée ; main.tsx retire ces balises au démarrage pour que Helmet soit seul maître (sous React 19
          Helmet AJOUTE ses balises sans remplacer les statiques : on avait deux canonicals contradictoires). -->
     <!-- Pas de hreflang : la langue est un choix client sur la MÊME URL ; des alternates
          identiques fr/en sont invalides pour Google (chaque langue doit avoir sa propre URL). -->
-    <meta name="description" data-seo-static content="Hub des documents des étudiants ISFCE : synthèses, exercices, notes de cours. Éclaire ta promo." />
-    <meta property="og:title" content="Freenote, le hub des documents ISFCE" />
-    <meta property="og:description" content="Synthèses, exercices, notes de cours : chaque document partagé aide la prochaine promo à réussir." />
+    <meta name="description" content="Hub des documents des étudiants ISFCE : synthèses, exercices, notes de cours. Éclaire ta promo." data-seo-static />
+    <meta property="og:title" content="Freenote, le hub des documents ISFCE" data-seo-static />
+    <meta property="og:description" content="Synthèses, exercices, notes de cours : chaque document partagé aide la prochaine promo à réussir." data-seo-static />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://freenote.be/" data-seo-static />
     <meta property="og:site_name" content="Freenote" />
-    <meta property="og:image" content="https://freenote.be/og-image.png" />
+    <meta property="og:image" content="https://freenote.be/og-image.png" data-seo-static />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Freenote, le hub des documents ISFCE" />
-    <meta name="twitter:description" content="Synthèses, exercices, notes de cours : chaque document partagé aide la prochaine promo à réussir." />
-    <meta name="twitter:image" content="https://freenote.be/og-image.png" />
+    <meta name="twitter:title" content="Freenote, le hub des documents ISFCE" data-seo-static />
+    <meta name="twitter:description" content="Synthèses, exercices, notes de cours : chaque document partagé aide la prochaine promo à réussir." data-seo-static />
+    <meta name="twitter:image" content="https://freenote.be/og-image.png" data-seo-static />
     <title>Freenote : éclaire ta promo</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />

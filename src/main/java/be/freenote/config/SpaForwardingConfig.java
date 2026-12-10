@@ -1,5 +1,6 @@
 package be.freenote.config;
 
+import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.core.io.Resource;
 import org.springframework.context.annotation.Configuration;
@@ -36,6 +37,13 @@ public class SpaForwardingConfig implements WebMvcConfigurer {
     @Value("${app.frontend.url:https://freenote.be}")
     private String siteUrl;
 
+    /** Résolu à la requête (getIfAvailable) : absent des tranches @WebMvcTest, aucun cycle au démarrage. */
+    private final ObjectProvider<SeoPageResolver> seoPageResolver;
+
+    public SpaForwardingConfig(ObjectProvider<SeoPageResolver> seoPageResolver) {
+        this.seoPageResolver = seoPageResolver;
+    }
+
     @Override
     public void addResourceHandlers(ResourceHandlerRegistry registry) {
         // Vite emits content-hashed files under /assets/** → cache forever (immutable). Cloudflare
@@ -49,9 +57,12 @@ public class SpaForwardingConfig implements WebMvcConfigurer {
         registry.addResourceHandler("/**")
                 .addResourceLocations("classpath:/static/")
                 .setCacheControl(CacheControl.noCache())
-                .resourceChain(true)
+                // resourceChain(FALSE) : avec true, Spring ajoute un CachingResourceTransformer qui garde
+                // index.html transformé par RESSOURCE — la première page demandée imposait son canonical et
+                // son aperçu à toutes les autres (vu en réel). Le coût d'une résolution non cachée est nul.
+                .resourceChain(false)
                 .addResolver(new SpaPathResourceResolver())
-                .addTransformer(new SeoIndexTransformer(siteUrl));
+                .addTransformer(new SeoIndexTransformer(siteUrl, seoPageResolver::getIfAvailable));
     }
 
     private static final class SpaPathResourceResolver extends PathResourceResolver {
