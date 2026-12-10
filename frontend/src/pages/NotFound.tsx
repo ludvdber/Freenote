@@ -12,7 +12,7 @@ export default function NotFound() {
 
   return (
     <PageWrapper maxWidth="sm">
-      <Helmet><title>{t('notFound.title')} · Freenote</title></Helmet>
+      <Helmet><title>{`${t('notFound.title')} · Freenote`}</title></Helmet>
       {/* relative + overflow hidden : le conteneur est la scène de l'étoile filante. */}
       <Box sx={{ textAlign: 'center', py: { xs: 6, md: 12 }, position: 'relative', overflow: 'hidden' }}>
         <ShootingStar />

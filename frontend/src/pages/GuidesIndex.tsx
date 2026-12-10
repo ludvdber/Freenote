@@ -73,7 +73,7 @@ export default function GuidesIndex() {
   return (
     <PageWrapper>
       <Helmet>
-        <title>{t('guides.title')} · Freenote</title>
+        <title>{`${t('guides.title')} · Freenote`}</title>
         <meta name="description" content={t('guides.metaDescription')} />
         <link rel="canonical" href={`${SITE_URL}/guides`} />
         <meta property="og:type" content="website" />

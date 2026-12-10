@@ -155,7 +155,7 @@ function FullBrowse() {
 
   return (
     <PageWrapper>
-      <Helmet><title>{t('nav.browse')} · Freenote</title></Helmet>
+      <Helmet><title>{`${t('nav.browse')} · Freenote`}</title></Helmet>
       <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5, flexWrap: 'wrap' }}>
         <Typography variant="h4" sx={s.title}>
           {t('nav.browse')}
@@ -431,7 +431,7 @@ function PublicBrowse() {
   return (
     <PageWrapper>
       <Helmet>
-        <title>{t('nav.browse')} · Freenote</title>
+        <title>{`${t('nav.browse')} · Freenote`}</title>
         <meta name="description" content={t('resources.metaDescription')} />
         <link rel="canonical" href={`${SITE_URL}/browse`} />
         <meta property="og:type" content="website" />

@@ -50,7 +50,7 @@ export default function PublicCourse() {
   if (isError || !course) {
     return (
       <PageWrapper maxWidth="sm">
-        <Helmet><title>{t('publicCourse.notFound')} · Freenote</title></Helmet>
+        <Helmet><title>{`${t('publicCourse.notFound')} · Freenote`}</title></Helmet>
         <Box sx={{ textAlign: 'center', py: 8 }}>
           <TelescopeSky />
           <Typography color="text.secondary" sx={{ mb: 3 }}>{t('publicCourse.notFound')}</Typography>

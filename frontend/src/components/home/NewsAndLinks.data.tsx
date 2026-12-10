@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { ISFCE_MAIL_URL, ISFCE_MAIL_GUIDE_URL } from '@/lib/constants';
+import { ISFCE_MAIL_URL } from '@/lib/constants';
 import {
   School,
   Description,
@@ -10,7 +10,6 @@ import {
   BusinessCenter,
   MenuBook,
   Lightbulb,
-  HelpOutlined,
 } from '@mui/icons-material';
 
 export interface MainLink {
@@ -34,7 +33,6 @@ export const MAIN_LINKS: MainLink[] = [
 ];
 
 export const SECONDARY_LINKS: SecondaryLink[] = [
-  { key: 'mailGuide', icon: <HelpOutlined />, url: ISFCE_MAIL_GUIDE_URL },
   { key: 'horaires', icon: <Schedule />, url: 'https://www.isfce.org/index.php?pg=horaires' },
   { key: 'tfe', icon: <Assignment />, url: 'https://www.isfce.org/Utilitaire/SujetMemoire/' },
   { key: 'stages', icon: <Work />, url: 'https://www.isfce.org/index.php?pg=offres_stages' },

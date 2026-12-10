@@ -103,7 +103,7 @@ export default function Leaderboard() {
 
   return (
     <PageWrapper>
-      <Helmet><title>{t('nav.leaderboard')} · Freenote</title></Helmet>
+      <Helmet><title>{`${t('nav.leaderboard')} · Freenote`}</title></Helmet>
       <Typography variant="h4" sx={s.title}>
         {t('leaderboard.title')}
       </Typography>

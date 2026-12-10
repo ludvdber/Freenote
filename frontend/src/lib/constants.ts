@@ -1,6 +1,6 @@
 // App version (SemVer). Source of truth stays build.gradle.kts `version`; kept here for reference and
 // potential reuse (not displayed in the UI). 1.x.0 = features, 1.0.x = fixes.
-export const APP_VERSION = '1.27.0';
+export const APP_VERSION = '1.27.1';
 
 export const CATEGORIES = ['SYNTHESE', 'EXAMEN', 'NOTES', 'EXERCICES', 'COURS', 'TFE', 'DIVERS'] as const;
 
@@ -24,9 +24,8 @@ export const KOFI_URL =
 export const GITHUB_URL =
   import.meta.env.VITE_GITHUB_URL ?? 'https://github.com/ludvdber/Freenote';
 
-/** Boîte mail de l'école (Microsoft 365 depuis la rentrée 2026) + le guide de première connexion. */
+/** Boîte mail de l'école (Microsoft 365 depuis la rentrée 2026). */
 export const ISFCE_MAIL_URL = 'https://portal.office.com/';
-export const ISFCE_MAIL_GUIDE_URL = 'https://www.isfce.org/public/pdf/documents/mail_365_isfce.pdf';
 
 // Public site origin (no trailing slash) — used to build canonical / og / JSON-LD URLs for SEO.
 export const SITE_URL =

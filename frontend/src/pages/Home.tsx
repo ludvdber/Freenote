@@ -2,6 +2,8 @@ import { lazy, Suspense, useEffect } from 'react';
 import { Container, Skeleton, Box } from '@mui/material';
 import { Helmet } from 'react-helmet-async';
 import { useSearchParams } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
+import { SITE_URL } from '@/lib/constants';
 import { useAuthStore } from '@/stores/useAuthStore';
 import { useAuthPromptStore } from '@/stores/useAuthPromptStore';
 import HeroSection from '@/components/home/HeroSection';
@@ -35,6 +37,7 @@ function SectionFallback() {
 
 export default function Home() {
   const { token } = useAuthStore();
+  const { t } = useTranslation();
   const [searchParams, setSearchParams] = useSearchParams();
   const showPrompt = useAuthPromptStore((s) => s.show);
 
@@ -55,7 +58,11 @@ export default function Home() {
 
   return (
     <>
-      <Helmet><title>Freenote : éclaire ta promo</title></Helmet>
+      <Helmet>
+        <title>Freenote : éclaire ta promo</title>
+        <meta name="description" content={t('home.metaDescription')} />
+        <link rel="canonical" href={`${SITE_URL}/`} />
+      </Helmet>
       <HeroSection />
       <Container maxWidth="lg">
         {/* Hiérarchie : PRODUIT (stats + docs/outils) → (comment ça marche, anon) → NEWS + liens → extras.

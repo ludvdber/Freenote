@@ -1,5 +1,6 @@
 package be.freenote.config;
 
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.core.io.Resource;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.CacheControl;
@@ -31,6 +32,10 @@ public class SpaForwardingConfig implements WebMvcConfigurer {
             "actuator/"
     );
 
+    /** URL publique du site (canonical des pages SPA, cf. {@link SeoIndexTransformer}). */
+    @Value("${app.frontend.url:https://freenote.be}")
+    private String siteUrl;
+
     @Override
     public void addResourceHandlers(ResourceHandlerRegistry registry) {
         // Vite emits content-hashed files under /assets/** → cache forever (immutable). Cloudflare
@@ -45,7 +50,8 @@ public class SpaForwardingConfig implements WebMvcConfigurer {
                 .addResourceLocations("classpath:/static/")
                 .setCacheControl(CacheControl.noCache())
                 .resourceChain(true)
-                .addResolver(new SpaPathResourceResolver());
+                .addResolver(new SpaPathResourceResolver())
+                .addTransformer(new SeoIndexTransformer(siteUrl));
     }
 
     private static final class SpaPathResourceResolver extends PathResourceResolver {

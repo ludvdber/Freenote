@@ -208,7 +208,7 @@ export default function Admin() {
 
   return (
     <PageWrapper maxWidth="xl">
-      <Helmet><title>{t('nav.admin')} · Freenote</title></Helmet>
+      <Helmet><title>{`${t('nav.admin')} · Freenote`}</title></Helmet>
       <Typography variant="h4" sx={{ fontWeight: 700, mb: 3 }}>{t('nav.admin')}</Typography>
 
       {/* Mobile : la sidebar devient un Select groupé (avec les compteurs dans les libellés). */}

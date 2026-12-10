@@ -184,7 +184,6 @@
     "moodle": "Moodle",
     "bulletin": "Report card",
     "mail": "Mail @isfce",
-    "mailGuide": "Microsoft 365 mail guide",
     "horaires": "Schedules",
     "tfe": "Thesis",
     "stages": "Internships",
@@ -920,6 +919,7 @@
     "oauthFailed": "Login failed. Please try again in a moment."
   },
   "home": {
+    "metaDescription": "The ISFCE student document hub: summaries, exercises, course notes, quizzes and study tools.",
     "countdown": {
       "defaultLabel": "Back to school",
       "inDays_one": "{{label}} in {{count}} day",
@@ -1024,7 +1024,6 @@
     "codeSent": "A 6-digit code has been sent. Check your inbox (and spam).",
     "codeNotice": "The email can take 1 to 3 minutes to arrive. Don't close this page and keep this code handy.",
     "openMailbox": "Open my @isfce mailbox",
-    "mailGuide": "First time signing in to Microsoft 365?",
     "codeLabel": "6-digit code",
     "confirm": "Verify",
     "resendCode": "Resend a code",
@@ -2063,6 +2062,7 @@
   },
   "reviser": {
     "title": "Study",
+    "metaDescription": "Free quizzes and flashcards made by ISFCE students, sorted by section and course. Play without an account.",
     "heroTitle": "Everything your class prepared",
     "heroHighlight": "to help you study.",
     "intro": "Quizzes and flashcard decks published by students, organised by section and course. One click to play or study — in the right tool.",

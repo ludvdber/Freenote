@@ -293,7 +293,7 @@ export default function Profile() {
   return (
     <PageWrapper maxWidth="lg">
       <Helmet>
-        <title>{t('profile.title')} · Freenote</title>
+        <title>{`${t('profile.title')} · Freenote`}</title>
       </Helmet>
 
       {/* HEADER STRIP */}

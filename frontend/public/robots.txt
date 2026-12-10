@@ -3,14 +3,16 @@ Allow: /
 
 # Login-gated routes return only the empty SPA shell to crawlers : keep them out of the
 # index to avoid "thin content" penalties. Public surface that SHOULD be indexed:
-# /  /outils  /outils/*  /guides  /guides/*  /browse  /documents/*  /a-propos  /news  /news/*  /legal  /privacy  /terms
+# /  /outils  /outils/*  /guides  /guides/*  /browse  /documents/*  /courses/*  /reviser  /manques
+# /a-propos  /news  /news/*  /legal  /privacy  /terms
+# (/courses/:id sert une page publique aux anonymes depuis v1.19 et figure au sitemap : ne plus
+# l'interdire, sinon Google ne peut pas lire les pages que le sitemap lui propose.)
 # (/browse et /documents/:id servent une vitrine publique aux anonymes depuis 2026-07-03 ;
 # /ressources redirige vers /browse.)
 Disallow: /admin
 Disallow: /profile
 Disallow: /upload
 Disallow: /leaderboard
-Disallow: /courses
 Disallow: /users
 Disallow: /api/
 

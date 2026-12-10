@@ -184,7 +184,6 @@
     "moodle": "Moodle",
     "bulletin": "Bulletin",
     "mail": "Mail @isfce",
-    "mailGuide": "Guide mail Microsoft 365",
     "horaires": "Horaires",
     "tfe": "TFE",
     "stages": "Stages",
@@ -920,6 +919,7 @@
     "oauthFailed": "La connexion a échoué. Réessaie dans un instant."
   },
   "home": {
+    "metaDescription": "Hub des documents des étudiants ISFCE : synthèses, exercices, notes de cours, quiz et outils d'étude. Éclaire ta promo.",
     "countdown": {
       "defaultLabel": "La rentrée",
       "inDays_one": "{{label}} dans {{count}} jour",
@@ -1024,7 +1024,6 @@
     "codeSent": "Un code à 6 chiffres a été envoyé. Vérifie ta boîte mail (et les spams).",
     "codeNotice": "Le mail peut prendre 1 à 3 minutes à arriver. Ne ferme pas cette page et garde ce code à portée de main.",
     "openMailbox": "Ouvrir ma boîte @isfce",
-    "mailGuide": "Première connexion à ta boîte Microsoft 365 ?",
     "codeLabel": "Code à 6 chiffres",
     "confirm": "Vérifier",
     "resendCode": "Renvoyer un code",
@@ -2063,6 +2062,7 @@
   },
   "reviser": {
     "title": "Réviser",
+    "metaDescription": "Quiz et flashcards gratuits créés par les étudiants de l'ISFCE, rangés par section et par cours. Joue sans compte.",
     "heroTitle": "Tout ce que la promo a préparé",
     "heroHighlight": "pour réviser.",
     "intro": "Quiz et paquets de flashcards publiés par les étudiants, rangés par section et par cours. Un clic pour jouer ou réviser — dans l’outil qui va bien.",

@@ -14,6 +14,12 @@ import '@/styles/globals.css';
 import ErrorBoundary from '@/components/common/ErrorBoundary';
 import ThemedApp from '@/components/ThemedApp';
 
+// Balises SEO du HTML servi (canonical/og:url réécrits par le backend pour le chemin demandé,
+// description par défaut) : utiles aux robots qui n'exécutent pas le JS, mais une fois l'app
+// lancée chaque page pose les siennes via Helmet. Sous React 19, Helmet les AJOUTE sans retirer
+// les statiques : sans ce nettoyage, deux canonicals/descriptions contradictoires coexistent.
+document.querySelectorAll('[data-seo-static]').forEach((el) => el.remove());
+
 const queryClient = new QueryClient({
   defaultOptions: {
     queries: {

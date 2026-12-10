@@ -40,7 +40,7 @@ export default function CatalogueGaps() {
         <link rel="canonical" href={`${SITE_URL}/manques`} />
       </Helmet>
 
-      <Typography variant="h4" sx={{ fontWeight: 800, mb: 1 }}>{t('gaps.title')}</Typography>
+      <Typography variant="h4" component="h1" sx={{ fontWeight: 800, mb: 1 }}>{t('gaps.title')}</Typography>
       <Typography color="text.secondary" sx={{ mb: 3, maxWidth: 680 }}>{t('gaps.intro')}</Typography>
 
       {isLoading ? (

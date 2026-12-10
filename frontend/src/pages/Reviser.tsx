@@ -5,7 +5,7 @@ import { useQuery } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
 import { Helmet } from 'react-helmet-async';
 import { listQuizzes, listSharedDecks } from '@/api/endpoints';
-import { STALE_15M } from '@/lib/constants';
+import { SITE_URL, STALE_15M } from '@/lib/constants';
 import { useAuthStore } from '@/stores/useAuthStore';
 import PageWrapper from '@/components/layout/PageWrapper';
 import LibraryShell from '@/components/tools/revision/LibraryShell';
@@ -70,7 +70,9 @@ export default function Reviser() {
   return (
     <PageWrapper>
       <Helmet>
-        <title>{t('reviser.title')} · Freenote</title>
+        <title>{`${t('reviser.title')} · Freenote`}</title>
+        <meta name="description" content={t('reviser.metaDescription')} />
+        <link rel="canonical" href={`${SITE_URL}/reviser`} />
       </Helmet>
 
       <Box sx={{ maxWidth: 1080, mx: 'auto' }}>

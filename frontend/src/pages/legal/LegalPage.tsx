@@ -27,7 +27,7 @@ export default function LegalPage({ getContent }: Props) {
   return (
     <PageWrapper maxWidth="md">
       <Helmet>
-        <title>{content.title} · Freenote</title>
+        <title>{`${content.title} · Freenote`}</title>
         {description && <meta name="description" content={description} />}
         <link rel="canonical" href={`${SITE_URL}${pathname}`} />
       </Helmet>
