@@ -3,14 +3,14 @@ import org.springframework.boot.gradle.plugin.SpringBootPlugin
 plugins {
     java
     jacoco
-    id("org.springframework.boot") version "4.1.2"
+    id("org.springframework.boot") version "4.2.0"
 }
 
 group = "be"
 // SemVer : 1.x.0 = nouvelles fonctionnalités, 1.0.x = correctifs. Le jar est renommé freenote.jar
 // au déploiement (deploy/freenote.service), donc bumper la version ne casse pas systemd ; les scripts
 // locaux résolvent build/libs/freenote-*.jar par glob. Garder frontend/src/lib/constants.ts APP_VERSION synchro.
-version = "1.25.1"
+version = "1.25.2"
 
 java {
     toolchain {
@@ -59,7 +59,7 @@ dependencies {
     implementation("org.flywaydb:flyway-database-postgresql")
 
     // MinIO
-    implementation("io.minio:minio:9.0.3")
+    implementation("io.minio:minio:9.0.4")
 
     // PDFBox — assemble uploaded images (JPG/PNG) into a single PDF server-side (no Ghostscript)
     implementation("org.apache.pdfbox:pdfbox:3.0.8")

@@ -8,7 +8,10 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.AccessDeniedException;
 import org.springframework.validation.FieldError;
+import org.springframework.web.HttpMediaTypeNotAcceptableException;
 import org.springframework.web.HttpRequestMethodNotSupportedException;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
@@ -140,6 +143,31 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(HttpRequestMethodNotSupportedException.class)
     public ResponseEntity<ErrorResponse> handleMethodNotSupported(HttpRequestMethodNotSupportedException ex) {
         return buildResponse(HttpStatus.METHOD_NOT_ALLOWED, "Method not allowed");
+    }
+
+    /**
+     * Paramètre de type incompatible — vu en prod : {@code GET /api/documents/NaN} (une URL
+     * {@code /documents/abc} devient {@code Number("abc")} côté SPA, ou un scanner). C'est une erreur
+     * du CLIENT : elle tombait dans {@link #handleGeneric} → 500 + alerte système. Une variable de
+     * chemin invalide désigne une ressource qui ne peut pas exister → 404 (le front affiche alors son
+     * état « n'existe plus ») ; un paramètre de requête invalide → 400. Jamais d'alerte.
+     */
+    @ExceptionHandler(MethodArgumentTypeMismatchException.class)
+    public ResponseEntity<ErrorResponse> handleTypeMismatch(MethodArgumentTypeMismatchException ex) {
+        if (ex.getParameter().hasParameterAnnotation(PathVariable.class)) {
+            return buildResponse(HttpStatus.NOT_FOUND, "Resource not found");
+        }
+        return buildResponse(HttpStatus.BAD_REQUEST, "Paramètre invalide : " + ex.getName());
+    }
+
+    /**
+     * Le client exige un format que l'endpoint ne produit pas (en-tête {@code Accept} d'un bot, par
+     * ex. {@code text/html} sur une route JSON). Vu en prod comme « 500 non gérée ». 406 SANS corps :
+     * par définition aucun format acceptable ne permettrait d'écrire un {@link ErrorResponse}.
+     */
+    @ExceptionHandler(HttpMediaTypeNotAcceptableException.class)
+    public ResponseEntity<Void> handleNotAcceptable(HttpMediaTypeNotAcceptableException ex) {
+        return ResponseEntity.status(HttpStatus.NOT_ACCEPTABLE).build();
     }
 
     @ExceptionHandler(FileStorageException.class)

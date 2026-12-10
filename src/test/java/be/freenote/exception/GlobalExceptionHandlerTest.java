@@ -174,4 +174,43 @@ class GlobalExceptionHandlerTest {
         assertThatThrownBy(() -> handler.handleGeneric(new AccessDeniedException("denied")))
                 .isInstanceOf(AccessDeniedException.class);
     }
+
+    /** Signatures réelles pour fabriquer les {@code MethodParameter} des tests de type invalide. */
+    @SuppressWarnings("unused")
+    static class Fixture {
+        void byId(@org.springframework.web.bind.annotation.PathVariable Long id) { }
+        void list(@org.springframework.web.bind.annotation.RequestParam Long sectionId) { }
+    }
+
+    private static org.springframework.web.method.annotation.MethodArgumentTypeMismatchException mismatch(
+            String method, String name) throws NoSuchMethodException {
+        var param = new org.springframework.core.MethodParameter(
+                Fixture.class.getDeclaredMethod(method, Long.class), 0);
+        return new org.springframework.web.method.annotation.MethodArgumentTypeMismatchException(
+                "NaN", Long.class, name, param, new NumberFormatException("For input string: \"NaN\""));
+    }
+
+    /** Vu en prod : {@code /api/documents/NaN} remontait en 500 + alerte système. */
+    @Test
+    void idDeCheminInvalideDonne404() throws Exception {
+        ResponseEntity<ErrorResponse> r = handler.handleTypeMismatch(mismatch("byId", "id"));
+        assertStatus(r, HttpStatus.NOT_FOUND);
+        assertThat(r.getBody().message()).doesNotContain("NaN").doesNotContain("java.lang");
+    }
+
+    @Test
+    void parametreDeRequeteInvalideDonne400() throws Exception {
+        ResponseEntity<ErrorResponse> r = handler.handleTypeMismatch(mismatch("list", "sectionId"));
+        assertStatus(r, HttpStatus.BAD_REQUEST);
+        assertThat(r.getBody().message()).contains("sectionId");
+    }
+
+    /** Vu en prod : un en-tête Accept inacceptable remontait en 500. 406 sans corps. */
+    @Test
+    void formatNonAcceptableDonne406SansCorps() {
+        var r = handler.handleNotAcceptable(
+                new org.springframework.web.HttpMediaTypeNotAcceptableException("No acceptable representation"));
+        assertThat(r.getStatusCode()).isEqualTo(HttpStatus.NOT_ACCEPTABLE);
+        assertThat(r.getBody()).isNull();
+    }
 }
